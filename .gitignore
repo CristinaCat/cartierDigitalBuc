@@ -1,0 +1,22 @@
+# macOS / editoare
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+
+# Node (npx serve)
+node_modules/
+
+# Secrete
+.env
+.Renviron
+
+# Copii de siguranță
+*_backup.*
+*.bak
+*~
