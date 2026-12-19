@@ -88,3 +88,132 @@ body, html {
     font-size: 12.5px;
     box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);
 }
+/* ==========================================================================
+   Panoul what-if (simulare trafic prin API-ul Plumber)
+   ========================================================================== */
+.sim-panel {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 340px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    z-index: 1100;
+    color: #1e293b;
+    font-size: 13.5px;
+}
+
+.sim-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    background: inherit;
+}
+
+.sim-header h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.sim-toggle {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 6px;
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sim-panel.restrans .sim-body { display: none; }
+.sim-panel.restrans { width: auto; }
+
+.sim-body { padding: 12px 14px 14px; }
+
+.api-status {
+    font-size: 12.5px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+.api-verific { background: #f1f5f9; color: #475569; }
+.api-ok      { background: #ecfdf5; color: #047857; }
+.api-oprit   { background: #fef2f2; color: #b91c1c; }
+
+.sim-mod {
+    border: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-bottom: 10px;
+}
+.sim-mod legend { font-weight: 600; margin-bottom: 4px; }
+.sim-mod label { cursor: pointer; }
+
+.sim-camp { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.sim-camp[hidden] { display: none; }
+.sim-camp label { font-weight: 600; }
+.sim-camp small { color: #64748b; font-size: 12px; }
+
+.sim-camp input[type="text"], .sim-camp input:not([type]), .sim-camp select {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+}
+.sim-camp input[type="range"] { width: 100%; accent-color: #dc2626; }
+
+.sim-butoane { display: flex; gap: 8px; margin-top: 4px; }
+
+.buton-principal, .buton-secundar {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.buton-principal { flex: 1; background: #b91c1c; color: #fff; border: 1px solid #991b1b; }
+.buton-principal:disabled { opacity: 0.6; cursor: wait; }
+.buton-secundar { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+.buton-secundar.activ { background: #0f172a; color: #fff; }
+
+.sim-rezultat { margin-top: 14px; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+.sim-rezumat { margin-bottom: 10px; line-height: 1.45; }
+
+.sim-carduri { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.sim-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 12px;
+    color: #475569;
+}
+.sim-card span { display: block; font-size: 16px; font-weight: 700; color: #0f172a; }
+
+.sim-benzi { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 8px; }
+.sim-benzi th, .sim-benzi td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #f1f5f9; }
+.sim-benzi td:not(:first-child), .sim-benzi th:not(:first-child) { text-align: right; }
+.banda { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+.sim-nota { font-size: 11.5px; color: #64748b; line-height: 1.4; }
+.sim-mesaj { padding: 8px 10px; border-radius: 6px; }
+.sim-mesaj-eroare { background: #fef2f2; color: #b91c1c; }
+.sim-mesaj-info { background: #eff6ff; color: #1d4ed8; }
+
+.popup-badge-impact { background-color: #b91c1c; box-shadow: 0 2px 4px rgba(185, 28, 28, 0.25); }
+
+@media (max-width: 640px) {
+    .sim-panel { left: 8px; right: 8px; width: auto; top: auto; bottom: 8px; max-height: 55vh; }
+}

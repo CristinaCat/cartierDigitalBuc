@@ -21,6 +21,80 @@
         <div id="popup-content"></div>
     </div>
 
+    <!-- Panoul what-if: apelează API-ul Plumber (POST /simulare-trafic) -->
+    <aside id="sim-panel" class="sim-panel">
+        <header class="sim-header">
+            <h1>Simulare what-if</h1>
+            <button id="sim-toggle" class="sim-toggle" type="button" aria-expanded="true" title="Restrânge panoul">–</button>
+        </header>
+
+        <div id="sim-body" class="sim-body">
+            <p id="api-status" class="api-status api-verific">Verific API-ul…</p>
+
+            <form id="sim-form" novalidate>
+                <fieldset class="sim-mod">
+                    <legend>Ce străzi?</legend>
+                    <label><input type="radio" name="mod" value="strada" checked> După nume</label>
+                    <label><input type="radio" name="mod" value="clasa"> După clasă</label>
+                    <label><input type="radio" name="mod" value="desen"> Desenez pe hartă</label>
+                </fieldset>
+
+                <div class="sim-camp" data-mod="strada">
+                    <label for="sim-strada">Stradă</label>
+                    <input id="sim-strada" list="lista-strazi" placeholder="ex. Splaiul Independenței" autocomplete="off">
+                    <datalist id="lista-strazi"></datalist>
+                    <small>Sau dă clic pe o stradă din hartă.</small>
+                </div>
+
+                <div class="sim-camp" data-mod="clasa" hidden>
+                    <label for="sim-clasa">Clasă OSM</label>
+                    <select id="sim-clasa">
+                        <option value="primary">primary (2000/h)</option>
+                        <option value="secondary">secondary (1000/h)</option>
+                        <option value="tertiary">tertiary (500/h)</option>
+                        <option value="residential">residential (200/h)</option>
+                        <option value="unclassified">unclassified (200/h)</option>
+                    </select>
+                </div>
+
+                <div class="sim-camp" data-mod="desen" hidden>
+                    <button id="sim-deseneaza" type="button" class="buton-secundar">✏️ Desenează o linie</button>
+                    <small id="sim-desen-info">Clic pentru fiecare punct, dublu-clic ca să termini.</small>
+                </div>
+
+                <div class="sim-camp">
+                    <label for="sim-raza">Raza zonei de influență: <output id="sim-raza-val">100</output> m</label>
+                    <input id="sim-raza" type="range" min="10" max="500" step="10" value="100">
+                </div>
+
+                <div class="sim-camp">
+                    <label for="sim-factor">Scenariu</label>
+                    <select id="sim-factor">
+                        <option value="0">Închidere (0%)</option>
+                        <option value="0.5">Capacitate la jumătate (50%)</option>
+                        <option value="1">Fără schimbare (doar zona)</option>
+                        <option value="1.5">Creștere cu 50% (150%)</option>
+                    </select>
+                </div>
+
+                <div class="sim-camp">
+                    <label for="sim-metoda">Cum număr locuitorii</label>
+                    <select id="sim-metoda">
+                        <option value="intersectie">Clădirea întreagă, dacă atinge zona</option>
+                        <option value="proportional">Proporțional cu aria din zonă</option>
+                    </select>
+                </div>
+
+                <div class="sim-butoane">
+                    <button id="sim-ruleaza" type="submit" class="buton-principal">Rulează simularea</button>
+                    <button id="sim-sterge" type="button" class="buton-secundar">Șterge</button>
+                </div>
+            </form>
+
+            <section id="sim-rezultat" class="sim-rezultat" hidden aria-live="polite"></section>
+        </div>
+    </aside>
+
     <!-- 3. OpenLayers JS (CDN) -->
     <script src="https://cdn.jsdelivr.net/npm/ol@v9.2.4/dist/ol.js"></script>
     
